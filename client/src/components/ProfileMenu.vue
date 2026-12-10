@@ -124,7 +124,8 @@ const handleLogout = () => {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding: 0.5rem 0.875rem;
+  height: 40px;
+  padding: 0 0.75rem;
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
