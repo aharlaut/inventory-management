@@ -73,6 +73,7 @@ export default {
       { to: '/spending', label: t('nav.finance'), paths: ['M12 2v20', 'M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6'] },
       { to: '/demand', label: t('nav.demandForecast'), paths: ['M3 17l6-6 4 4 8-8', 'M15 7h6v6'] },
       { to: '/reports', label: t('nav.reports'), paths: ['M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z', 'M14 2v6h6', 'M8 13h8', 'M8 17h5'] },
+      { to: '/backlog', label: t('nav.backlog'), paths: ['M12 9v4', 'M12 17h.01', 'M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z'] }
     ])
 
     return { t, items }
