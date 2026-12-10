@@ -147,9 +147,11 @@
               <div v-for="cat in categoryData" :key="cat.name" class="h-bar-item">
                 <div class="h-bar-label">{{ translateCategory(cat.name) }}</div>
                 <div class="h-bar-container">
-                  <div class="h-bar" :style="{ width: (cat.value / maxCategoryValue * 100) + '%', background: cat.color }">
-                    <span class="h-bar-value">{{ selectedCurrency === 'JPY' ? formatCurrency(cat.value, selectedCurrency) : `$${(cat.value / 1000).toFixed(1)}K` }}</span>
+                  <div class="h-bar-track">
+                    <div class="h-bar" :style="{ width: (cat.value / maxCategoryValue * 100) + '%', background: cat.color }"></div>
                   </div>
+                  <!-- Value sits beside the track, not inside the bar: short bars used to clip it -->
+                  <span class="h-bar-value">{{ selectedCurrency === 'JPY' ? formatCurrency(cat.value, selectedCurrency) : `$${(cat.value / 1000).toFixed(1)}K` }}</span>
                 </div>
               </div>
             </div>
@@ -978,6 +980,15 @@ export default {
 .h-bar-container {
   flex: 1;
   height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.h-bar-track {
+  flex: 1;
+  height: 100%;
   background: #f8fafc;
   border-radius: 6px;
   overflow: hidden;
@@ -985,17 +996,16 @@ export default {
 
 .h-bar {
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: 0.75rem;
   transition: width 0.6s ease;
 }
 
 .h-bar-value {
+  min-width: 5rem;
+  text-align: right;
+  white-space: nowrap;
   font-size: 0.813rem;
   font-weight: 700;
-  color: white;
+  color: #334155;
 }
 
 .line-chart {
