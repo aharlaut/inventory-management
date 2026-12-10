@@ -4,8 +4,8 @@
       <div v-if="isOpen && backlogItem" class="modal-overlay" @click="close">
         <div class="modal-container" @click.stop>
           <div class="modal-header">
-            <h3 class="modal-title">Inventory Shortage Details</h3>
-            <button class="close-button" @click="close">
+            <h3 class="modal-title">{{ t('backlog.modal.title') }}</h3>
+            <button class="close-button" :aria-label="t('backlog.modal.closeAria')" :title="t('backlog.modal.closeAria')" @click="close">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               </svg>
@@ -22,61 +22,61 @@
               </div>
               <div class="shortage-title-section">
                 <h4 class="item-name">{{ translateProductName(backlogItem.item_name) }}</h4>
-                <div class="item-sku">SKU: {{ backlogItem.item_sku }}</div>
+                <div class="item-sku">{{ t('backlog.modal.sku', { sku: backlogItem.item_sku }) }}</div>
               </div>
               <span class="priority-badge" :class="backlogItem.priority">
-                {{ backlogItem.priority }} Priority
+                {{ t('backlog.modal.priorityLabel', { priority: translatePriority(backlogItem.priority) }) }}
               </span>
             </div>
 
             <div class="shortage-summary">
               <div class="summary-card danger">
-                <div class="summary-label">Shortage Amount</div>
-                <div class="summary-value">{{ shortage }} units</div>
+                <div class="summary-label">{{ t('backlog.modal.shortageAmount') }}</div>
+                <div class="summary-value">{{ t('backlog.modal.unitsCount', { count: formatInteger(shortage) }) }}</div>
               </div>
               <div class="summary-card warning">
-                <div class="summary-label">Days Delayed</div>
-                <div class="summary-value">{{ backlogItem.days_delayed }} days</div>
+                <div class="summary-label">{{ t('backlog.modal.daysDelayed') }}</div>
+                <div class="summary-value">{{ t('backlog.daysCount', { count: formatInteger(backlogItem.days_delayed) }) }}</div>
               </div>
             </div>
 
             <div class="info-grid">
               <div class="info-item">
-                <div class="info-label">Order ID</div>
+                <div class="info-label">{{ t('backlog.modal.orderId') }}</div>
                 <div class="info-value order-id">{{ backlogItem.order_id }}</div>
               </div>
 
               <div class="info-item">
-                <div class="info-label">Item SKU</div>
+                <div class="info-label">{{ t('backlog.modal.itemSku') }}</div>
                 <div class="info-value sku">{{ backlogItem.item_sku }}</div>
               </div>
 
               <div class="info-item">
-                <div class="info-label">Quantity Needed</div>
-                <div class="info-value">{{ backlogItem.quantity_needed }} units</div>
+                <div class="info-label">{{ t('backlog.modal.quantityNeeded') }}</div>
+                <div class="info-value">{{ t('backlog.modal.unitsCount', { count: formatInteger(backlogItem.quantity_needed) }) }}</div>
               </div>
 
               <div class="info-item">
-                <div class="info-label">Quantity Available</div>
-                <div class="info-value">{{ backlogItem.quantity_available }} units</div>
+                <div class="info-label">{{ t('backlog.modal.quantityAvailable') }}</div>
+                <div class="info-value">{{ t('backlog.modal.unitsCount', { count: formatInteger(backlogItem.quantity_available) }) }}</div>
               </div>
 
               <div class="info-item">
-                <div class="info-label">Expected Date</div>
+                <div class="info-label">{{ t('backlog.modal.expectedDate') }}</div>
                 <div class="info-value">{{ formatDate(backlogItem.expected_date) }}</div>
               </div>
 
               <div class="info-item">
-                <div class="info-label">Status</div>
+                <div class="info-label">{{ t('backlog.modal.status') }}</div>
                 <div class="info-value">
-                  <span class="badge danger">Backordered</span>
+                  <span class="badge danger">{{ t('backlog.modal.backordered') }}</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="modal-footer">
-            <button class="btn-secondary" @click="close">Close</button>
+            <button class="btn-secondary" @click="close">{{ t('common.close') }}</button>
           </div>
         </div>
       </div>
@@ -88,7 +88,7 @@
 import { computed } from 'vue'
 import { useI18n } from '../composables/useI18n'
 
-const { translateProductName } = useI18n()
+const { t, currentLocale, translateProductName } = useI18n()
 
 const props = defineProps({
   isOpen: {
@@ -112,10 +112,21 @@ const close = () => {
   emit('close')
 }
 
+const numberLocale = computed(() => (currentLocale.value === 'ja' ? 'ja-JP' : 'en-US'))
+const formatInteger = (value) => Number(value ?? 0).toLocaleString(numberLocale.value)
+
+// Falls back to the raw value when the API returns an unknown priority
+const translatePriority = (priority) => {
+  const key = String(priority ?? '').toLowerCase()
+  return ['high', 'medium', 'low'].includes(key) ? t(`priority.${key}`) : priority
+}
+
 const formatDate = (dateString) => {
-  if (!dateString) return 'N/A'
+  if (!dateString) return t('backlog.modal.notAvailable')
   const date = new Date(dateString)
-  return date.toLocaleDateString('en-US', {
+  // Invalid dates would render "Invalid Date": show the placeholder instead
+  if (isNaN(date.getTime())) return t('backlog.modal.notAvailable')
+  return date.toLocaleDateString(numberLocale.value, {
     year: 'numeric',
     month: 'long',
     day: 'numeric'

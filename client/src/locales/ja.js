@@ -7,6 +7,7 @@ export default {
     finance: '財務',
     demandForecast: '需要予測',
     reports: 'レポート',
+    backlog: 'バックログ',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -163,6 +164,50 @@ export default {
       avgMonthlyRevenue: '月平均収益',
       totalOrders: '総注文数',
       bestQuarter: '最高業績の四半期'
+    }
+  },
+
+  // Backlog
+  backlog: {
+    title: 'バックログ管理',
+    description: '在庫不足の追跡と解消',
+    loadError: 'バックログの読み込みに失敗しました',
+    empty: 'バックログなし - すべての注文を履行できます！',
+    unitsShort: '{count}単位不足',
+    daysCount: '{count}日',
+    stats: {
+      high: '優先度: 高',
+      medium: '優先度: 中',
+      low: '優先度: 低',
+      total: 'バックログ総件数'
+    },
+    table: {
+      title: 'バックログ一覧',
+      orderId: '注文ID',
+      sku: 'SKU',
+      itemName: '品目名',
+      quantityNeeded: '必要数量',
+      quantityAvailable: '在庫数量',
+      shortage: '不足',
+      daysDelayed: '遅延日数',
+      priority: '優先度'
+    },
+    modal: {
+      title: '在庫不足の詳細',
+      closeAria: '閉じる',
+      priorityLabel: '優先度: {priority}',
+      sku: 'SKU: {sku}',
+      shortageAmount: '不足数量',
+      daysDelayed: '遅延日数',
+      orderId: '注文ID',
+      itemSku: '品目SKU',
+      quantityNeeded: '必要数量',
+      quantityAvailable: '在庫数量',
+      expectedDate: '入荷予定日',
+      status: 'ステータス',
+      backordered: '入荷待ち',
+      notAvailable: 'なし',
+      unitsCount: '{count}単位'
     }
   },
 
@@ -365,6 +410,10 @@ export default {
 
   // Product Names
   productNames: {
+    'Oil Filter Cartridge': 'オイルフィルターカートリッジ',
+    'Electric Motor 5HP': '電動モーター 5HP',
+    'Pressure Relief Valve': '圧力リリーフバルブ',
+    'Industrial Widget Type A': '産業用ウィジェット タイプA',
     'Single Layer PCB Assembly': '単層PCB組立',
     'Dual Layer PCB Assembly': '二層PCB組立',
     'Multi Layer PCB Assembly': '多層PCB組立',
